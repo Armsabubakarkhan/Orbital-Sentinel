@@ -1,5 +1,3 @@
-# Orbital-Sentinel
-Offline AI for Astronaut Activity Recognition
 # Orbital Sentinel
 
 An offline, onboard AI assistant that watches an experiment being carried out and checks every step against a predefined protocol.
