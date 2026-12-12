@@ -1,0 +1,33 @@
+{
+  "experiment_id": "BAS-EXP-07",
+  "name": "Microbial Growth Assay",
+  "dwell_seconds": 1.0,
+  "grace_seconds": 0.5,
+  "error_cooldown_seconds": 4.0,
+  "containment_min_points": 2,
+  "detect_confidence": 0.25,
+  "notes": "Demo props stand in for BAS tools through pretrained COCO classes. Replace the detector model and the detector_classes below once a BAS-specific model is fine-tuned.",
+  "tools": {
+    "vial":      { "display": "sample vial",       "detector_classes": ["bottle", "vase"] },
+    "container": { "display": "sample container",  "detector_classes": ["cup", "bowl"] },
+    "pipette":   { "display": "pipette",           "detector_classes": ["scissors", "knife", "spoon", "toothbrush"] },
+    "probe":     { "display": "sensor probe",      "detector_classes": ["remote", "cell phone", "mouse"] }
+  },
+  "steps": [
+    { "id": 0, "label": "Retrieve sample vial",
+      "tool": "vial",      "zone": [0.02, 0.52, 0.30, 0.44],
+      "prompt": "Retrieve the sample vial" },
+    { "id": 1, "label": "Open sample container",
+      "tool": "container", "zone": [0.35, 0.30, 0.30, 0.40],
+      "prompt": "Open the sample container" },
+    { "id": 2, "label": "Insert pipette & draw sample",
+      "tool": "pipette",   "zone": [0.35, 0.30, 0.30, 0.40],
+      "prompt": "Insert the pipette and draw the sample" },
+    { "id": 3, "label": "Transfer sample to growth medium",
+      "tool": "pipette",   "zone": [0.68, 0.30, 0.30, 0.40],
+      "prompt": "Transfer the sample to the growth medium" },
+    { "id": 4, "label": "Seal container & attach sensor probe",
+      "tool": "probe",     "zone": [0.55, 0.02, 0.43, 0.26],
+      "prompt": "Seal the container and attach the sensor probe" }
+  ]
+}
